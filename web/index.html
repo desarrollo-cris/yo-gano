@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Yo Gano</title>
+<link rel="stylesheet" href="style.css">
+<script src="calc.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header><span class="brand-mark" aria-hidden="true">$</span><div><h1>Yo Gano</h1><p>Calcula cuánto te queda</p></div><span class="currency">CLP</span></header>
+<section class="card charge" aria-label="Cobro">
+  <label for="charge">¿Cuánto cobraste?</label>
+  <div class="money-field"><span aria-hidden="true">$</span><input id="charge" type="text" inputmode="numeric" autocomplete="off" maxlength="20" placeholder="100.000" aria-describedby="charge-note"></div>
+  <p id="charge-note" class="note">Ingresa el monto que recibiste.</p>
+</section>
+<section class="result" id="result" aria-label="Resultado">
+  <p id="profit-label">Tu ganancia es</p>
+  <output id="profit" aria-live="polite">—</output>
+  <dl class="summary">
+    <div><dt>Cobro</dt><dd id="gross">—</dd></div>
+    <div><dt>Gastos</dt><dd id="deductions">$0</dd></div>
+  </dl>
+</section>
+<section class="card expenses" aria-labelledby="expenses-title">
+  <div class="section-head"><div><h2 id="expenses-title">Gastos</h2><p class="note">Todo lo que agregues se resta del cobro.</p></div><span class="count" id="count">0</span></div>
+  <p id="empty">Todavía no agregas gastos.</p>
+  <ul id="items"></ul>
+  <button id="add" type="button" class="primary">＋ Agregar gasto</button>
+</section>
+<p id="save-note" class="footer">Se guarda en este dispositivo · Funciona sin internet</p>
+</main>
+<dialog id="editor">
+<form id="item-form">
+  <h2 id="editor-title">Agregar gasto</h2>
+  <div id="presets" class="presets" aria-label="Gastos sugeridos">
+    <button type="button" data-name="IVA 19%" id="vat-choice">IVA 19%</button>
+    <button type="button" data-name="Traslado">Traslado</button>
+    <button type="button" data-name="Costo del producto">Producto</button>
+    <button type="button" data-name="Sueldo">Sueldo</button>
+    <button type="button" data-name="Impuestos">Impuestos</button>
+  </div>
+  <label for="name">Nombre del gasto</label>
+  <input id="name" maxlength="60" autocomplete="off" placeholder="Ej. Materiales">
+  <div id="manual">
+    <label for="amount">Monto en pesos</label>
+    <div class="money-field"><span aria-hidden="true">$</span><input id="amount" inputmode="numeric" maxlength="20" autocomplete="off" placeholder="0"></div>
+  </div>
+  <p id="vat-help" class="note" hidden>Resta el 19% de lo que cobraste como reserva. No calcula el IVA de una factura ni el monto a declarar.</p>
+  <p id="error" class="error" role="alert"></p>
+  <div class="actions">
+    <button id="cancel" type="button" class="secondary">Cancelar</button>
+    <button id="commit" type="submit" class="primary">Guardar gasto</button>
+  </div>
+</form>
+</dialog>
+</body>
+</html>
